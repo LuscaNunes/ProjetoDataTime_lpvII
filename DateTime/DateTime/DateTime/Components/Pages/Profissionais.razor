@@ -5,52 +5,39 @@
 @inject IDbContextFactory<AppDbContext> Factory
 @inject IJSRuntime JS
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h3>Profissionais</h3>
-    <a class="btn btn-primary" href="/profissionais/novo">
-        <i class="bi bi-plus-circle"></i> Novo Profissional
-    </a>
-</div>
+<CabecalhoPagina Titulo="Profissionais"
+                 UrlNovo="/profissionais/novo"
+                 TextoBotaoNovo="Novo Profissional" />
 
-@if (profissionais == null)
-{
-    <p><em>Carregando...</em></p>
-}
-else if (profissionais.Count == 0)
-{
-    <div class="alert alert-info">Nenhum profissional cadastrado.</div>
-}
-else
-{
+<EstadoLista Carregando="profissionais == null"
+             Vazia="profissionais?.Count == 0"
+             MensagemVazia="Nenhum profissional cadastrado.">
     <table class="table table-striped table-hover align-middle">
         <thead class="table-dark">
         <tr>
             <th>#</th>
             <th>Nome</th>
             <th>Especialidade</th>
-            <th style="width: 180px;">Ações</th>
+            <th style="width: 240px;">Ações</th>
         </tr>
         </thead>
         <tbody>
-        @foreach (var p in profissionais)
+        @foreach (var p in profissionais!)
         {
             <tr>
                 <td>@p.Id</td>
                 <td>@p.Nome</td>
                 <td>@p.Especialidade</td>
                 <td>
-                    <a class="btn btn-sm btn-outline-primary me-2" href="@($"/profissionais/editar/{p.Id}")">
-                        Editar
-                    </a>
-                    <button class="btn btn-sm btn-outline-danger" @onclick="() => Excluir(p.Id)">
-                        Excluir
-                    </button>
+                    <AcoesTabela UrlDetalhes="@($"/profissionais/detalhes/{p.Id}")"
+                                 UrlEditar="@($"/profissionais/editar/{p.Id}")"
+                                 OnExcluir="() => Excluir(p.Id)" />
                 </td>
             </tr>
         }
         </tbody>
     </table>
-}
+</EstadoLista>
 
 @code {
     List<Profissional>? profissionais;

@@ -1,0 +1,19 @@
+@if (Carregando)
+{
+    <p><em>Carregando...</em></p>
+}
+else if (Vazia)
+{
+    <div class="alert alert-info">@MensagemVazia</div>
+}
+else
+{
+    @ChildContent
+}
+
+@code {
+    [Parameter] public bool Carregando { get; set; }
+    [Parameter] public bool Vazia { get; set; }
+    [Parameter] public string MensagemVazia { get; set; } = "Nenhum registro cadastrado.";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

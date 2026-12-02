@@ -5,23 +5,13 @@
 @inject IDbContextFactory<AppDbContext> Factory
 @inject IJSRuntime JS
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h3>Clientes</h3>
-    <a class="btn btn-primary" href="/clientes/novo">
-        <i class="bi bi-plus-circle"></i> Novo Cliente
-    </a>
-</div>
+<CabecalhoPagina Titulo="Clientes"
+                 UrlNovo="/clientes/novo"
+                 TextoBotaoNovo="Novo Cliente" />
 
-@if (clientes == null)
-{
-    <p><em>Carregando...</em></p>
-}
-else if (clientes.Count == 0)
-{
-    <div class="alert alert-info">Nenhum cliente cadastrado.</div>
-}
-else
-{
+<EstadoLista Carregando="clientes == null"
+             Vazia="clientes?.Count == 0"
+             MensagemVazia="Nenhum cliente cadastrado.">
     <table class="table table-striped table-hover align-middle">
         <thead class="table-dark">
         <tr>
@@ -33,7 +23,7 @@ else
         </tr>
         </thead>
         <tbody>
-        @foreach (var c in clientes)
+        @foreach (var c in clientes!)
         {
             <tr>
                 <td>@c.Id</td>
@@ -41,18 +31,14 @@ else
                 <td>@c.Telefone</td>
                 <td>@c.Email</td>
                 <td>
-                    <a class="btn btn-sm btn-outline-primary me-2" href="@($"/clientes/editar/{c.Id}")">
-                        Editar
-                    </a>
-                    <button class="btn btn-sm btn-outline-danger" @onclick="() => Excluir(c.Id)">
-                        Excluir
-                    </button>
+                    <AcoesTabela UrlEditar="@($"/clientes/editar/{c.Id}")"
+                                 OnExcluir="() => Excluir(c.Id)" />
                 </td>
             </tr>
         }
         </tbody>
     </table>
-}
+</EstadoLista>
 
 @code {
     List<Cliente>? clientes;

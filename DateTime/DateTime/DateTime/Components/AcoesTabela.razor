@@ -1,0 +1,20 @@
+<div class="text-nowrap">
+    @if (!string.IsNullOrWhiteSpace(UrlDetalhes))
+    {
+        <a class="btn btn-sm btn-outline-secondary me-1" href="@UrlDetalhes">
+            Detalhes
+        </a>
+    }
+    <a class="btn btn-sm btn-outline-primary me-1" href="@UrlEditar">
+        Editar
+    </a>
+    <button type="button" class="btn btn-sm btn-outline-danger" @onclick="OnExcluir">
+        Excluir
+    </button>
+</div>
+
+@code {
+    [Parameter] public string? UrlDetalhes { get; set; }
+    [Parameter, EditorRequired] public string UrlEditar { get; set; } = "";
+    [Parameter] public EventCallback OnExcluir { get; set; }
+}

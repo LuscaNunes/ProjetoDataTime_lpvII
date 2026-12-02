@@ -1,7 +1,6 @@
 @page "/"
 @using Microsoft.EntityFrameworkCore
 @using DateTime.Data
-@using DateTime.Models
 @inject IDbContextFactory<AppDbContext> Factory
 
 <PageTitle>Painel Principal - DateTime</PageTitle>
@@ -14,31 +13,31 @@
 
     <div class="row g-4 mb-4">
         <div class="col-md-4">
-            <div class="card border-primary shadow-sm h-100">
-                <div class="card-body text-center">
-                    <h5 class="card-title text-primary"><i class="bi bi-person-badge"></i> Profissionais</h5>
-                    <p class="display-5 fw-bold my-2">@totalProfissionais</p>
-                    <a href="/profissionais" class="btn btn-outline-primary btn-sm">Gerenciar Profissionais</a>
-                </div>
-            </div>
+            <CardResumo Titulo="Profissionais"
+                        Quantidade="totalProfissionais"
+                        Cor="primary"
+                        Link="/profissionais"
+                        TextoBotao="Gerenciar Profissionais">
+                Profissionais disponíveis para atendimento.
+            </CardResumo>
         </div>
         <div class="col-md-4">
-            <div class="card border-success shadow-sm h-100">
-                <div class="card-body text-center">
-                    <h5 class="card-title text-success"><i class="bi bi-people"></i> Clientes</h5>
-                    <p class="display-5 fw-bold my-2">@totalClientes</p>
-                    <a href="/clientes" class="btn btn-outline-success btn-sm">Gerenciar Clientes</a>
-                </div>
-            </div>
+            <CardResumo Titulo="Clientes"
+                        Quantidade="totalClientes"
+                        Cor="success"
+                        Link="/clientes"
+                        TextoBotao="Gerenciar Clientes">
+                Clientes cadastrados no sistema.
+            </CardResumo>
         </div>
         <div class="col-md-4">
-            <div class="card border-info shadow-sm h-100">
-                <div class="card-body text-center">
-                    <h5 class="card-title text-info"><i class="bi bi-calendar-check"></i> Agendamentos</h5>
-                    <p class="display-5 fw-bold my-2">@totalAgendamentos</p>
-                    <a href="/agendamentos" class="btn btn-outline-info btn-sm">Gerenciar Agendamentos</a>
-                </div>
-            </div>
+            <CardResumo Titulo="Agendamentos"
+                        Quantidade="totalAgendamentos"
+                        Cor="info"
+                        Link="/agendamentos"
+                        TextoBotao="Gerenciar Agendamentos">
+                Horários marcados pelos clientes.
+            </CardResumo>
         </div>
     </div>
 </div>
