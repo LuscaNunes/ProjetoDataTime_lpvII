@@ -8,28 +8,37 @@
 
 <h3>@(Id == null ? "Novo Profissional" : "Editar Profissional")</h3>
 
-<EditForm Model="profissional" OnValidSubmit="Salvar">
-    <DataAnnotationsValidator />
-
-    <div class="mb-3">
-        <label class="form-label">Nome</label>
-        <InputText class="form-control" @bind-Value="profissional.Nome" />
-        <ValidationMessage For="() => profissional.Nome" />
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label">Especialidade</label>
-        <InputText class="form-control" @bind-Value="profissional.Especialidade" />
-        <ValidationMessage For="() => profissional.Especialidade" />
-    </div>
-
-    <button type="submit" class="btn btn-primary">Salvar</button>
+@if (naoEncontrado)
+{
+    <div class="alert alert-warning">Profissional não encontrado.</div>
     <a class="btn btn-secondary" href="/profissionais">Voltar</a>
-</EditForm>
+}
+else
+{
+    <EditForm Model="profissional" OnValidSubmit="Salvar">
+        <DataAnnotationsValidator />
+
+        <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <InputText class="form-control" maxlength="100" placeholder="Somente letras e espaços" @bind-Value="profissional.Nome" />
+            <ValidationMessage For="() => profissional.Nome" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Especialidade</label>
+            <InputText class="form-control" maxlength="60" placeholder="Somente letras e espaços" @bind-Value="profissional.Especialidade" />
+            <ValidationMessage For="() => profissional.Especialidade" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a class="btn btn-secondary" href="/profissionais">Voltar</a>
+    </EditForm>
+}
 
 @code {
     [Parameter] public int? Id { get; set; }
     Profissional profissional = new();
+    bool naoEncontrado;
 
     protected override async Task OnInitializedAsync()
     {
@@ -37,7 +46,11 @@
         {
             using var db = await Factory.CreateDbContextAsync();
             var existing = await db.Profissionais.FindAsync(Id.Value);
-            if (existing != null)
+            if (existing == null)
+            {
+                naoEncontrado = true;
+            }
+            else
             {
                 profissional = existing;
             }
@@ -46,6 +59,9 @@
 
     async Task Salvar()
     {
+        profissional.Nome = profissional.Nome.Trim();
+        profissional.Especialidade = profissional.Especialidade.Trim();
+
         using var db = await Factory.CreateDbContextAsync();
         if (Id == null)
         {

@@ -12,6 +12,11 @@
 {
     <p><em>Carregando dados...</em></p>
 }
+else if (naoEncontrado)
+{
+    <div class="alert alert-warning">Agendamento não encontrado.</div>
+    <a class="btn btn-secondary" href="/agendamentos">Voltar</a>
+}
 else
 {
     <EditForm Model="agendamento" OnValidSubmit="Salvar">
@@ -25,7 +30,7 @@ else
 
         <div class="mb-3">
             <label class="form-label">Serviço</label>
-            <InputText class="form-control" @bind-Value="agendamento.Servico" placeholder="Ex: Consulta, Corte, etc." />
+            <InputText class="form-control" maxlength="100" placeholder="Somente letras e espaços (Ex: Consulta, Corte)" @bind-Value="agendamento.Servico" />
             <ValidationMessage For="() => agendamento.Servico" />
         </div>
 
@@ -75,6 +80,7 @@ else
     List<Cliente> clientes = new();
     List<Profissional> profissionais = new();
     bool carregando = true;
+    bool naoEncontrado;
 
     protected override async Task OnInitializedAsync()
     {
@@ -85,7 +91,11 @@ else
         if (Id.HasValue)
         {
             var existing = await db.Agendamentos.FindAsync(Id.Value);
-            if (existing != null)
+            if (existing == null)
+            {
+                naoEncontrado = true;
+            }
+            else
             {
                 agendamento = existing;
             }
@@ -96,6 +106,8 @@ else
 
     async Task Salvar()
     {
+        agendamento.Servico = agendamento.Servico.Trim();
+
         using var db = await Factory.CreateDbContextAsync();
         if (Id == null)
         {
